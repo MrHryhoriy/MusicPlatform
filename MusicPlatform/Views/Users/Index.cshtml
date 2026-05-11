@@ -1,0 +1,32 @@
+﻿@using MusicPlatform.Models
+@model List<User>
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<h2>Users</h2>
+
+<table class="table table-bordered table-striped" style="width:80%">
+    <thead>
+        <tr>
+            <th style="width:10%">Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th style="width:12%"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Id</td>
+                <td>@u.Name</td>
+                <td>@u.Email</td>
+                <td>
+                    <a asp-controller="Users" asp-action="Details" asp-route-id="@u.Id" class="btn btn-info btn-sm">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

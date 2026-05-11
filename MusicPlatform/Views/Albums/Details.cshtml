@@ -1,0 +1,42 @@
+﻿@using MusicPlatform.Models
+@model Album
+
+@{
+    ViewData["Title"] = "Album Details";
+}
+
+<h2>Album Details</h2>
+
+<table class="table table-bordered" style="width:70%">
+    <tr><th style="width:25%">Id</th><td>@Model.Id</td></tr>
+    <tr><th>Title</th><td>@Model.Title</td></tr>
+    <tr><th>ReleaseYear</th><td>@Model.ReleaseYear</td></tr>
+    <tr><th>Author</th><td>@Model.Author?.Name</td></tr>
+</table>
+
+<h4>Songs in Album</h4>
+<table class="table table-bordered table-striped" style="width:90%">
+    <thead>
+        <tr>
+            <th style="width:10%">Id</th>
+            <th>Title</th>
+            <th style="width:15%">Duration</th>
+            <th style="width:12%"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.Songs)
+        {
+            <tr>
+                <td>@s.Id</td>
+                <td>@s.Title</td>
+                <td>@s.Duration</td>
+                <td>
+                    <a asp-controller="Songs" asp-action="Details" asp-route-id="@s.Id" class="btn btn-info btn-sm">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Albums" asp-action="Index" class="btn btn-secondary btn-sm">Back</a>

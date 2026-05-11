@@ -1,0 +1,18 @@
+﻿@using MusicPlatform.Models
+@model Song
+
+@{
+    ViewData["Title"] = "Song Details";
+}
+
+<h2>Song Details</h2>
+
+<table class="table table-bordered" style="width:60%">
+    <tr><th style="width:25%">Id</th><td>@Model.Id</td></tr>
+    <tr><th>Title</th><td>@Model.Title</td></tr>
+    <tr><th>Duration</th><td>@Model.Duration</td></tr>
+    <tr><th>Author</th><td>@Model.Author?.Name</td></tr>
+    <tr><th>Album</th><td>@Model.Album?.Title</td></tr>
+</table>
+
+<a asp-controller="Songs" asp-action="Index" class="btn btn-secondary btn-sm">Back</a>
